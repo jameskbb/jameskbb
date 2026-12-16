@@ -18,7 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const LOGIN = 'jameskbb';
+const LOGIN = 'jameskrape';
 const SITE = 'https://jameskrape.com';
 const FEEDS = ['/rss.xml', '/feed.xml', '/atom.xml', '/index.xml'];
 const dry = process.argv.includes('--dry');
@@ -49,7 +49,7 @@ const replaceRegion = (text, name, body) => {
 };
 
 const gh = async (url) => {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'jameskbb-profile-readme' };
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'jameskrape-profile-readme' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`${url} -> ${res.status} ${await res.text()}`);
@@ -64,7 +64,7 @@ const buildRepos = async (readme) => {
     .slice(0, readme.indexOf('<!-- BEGIN:repos -->'))
     .replace(/<!--[\s\S]*?-->/g, '');
   const featured = new Set(
-    [...above.matchAll(/github\.com\/jameskbb\/([A-Za-z0-9_.-]+)/g)].map((m) => m[1].toLowerCase()),
+    [...above.matchAll(/github\.com\/jameskrape\/([A-Za-z0-9_.-]+)/g)].map((m) => m[1].toLowerCase()),
   );
 
   const repos = await gh(`https://api.github.com/users/${LOGIN}/repos?per_page=100&sort=pushed`);
@@ -93,7 +93,7 @@ const buildRepos = async (readme) => {
 const buildWriting = async () => {
   for (const p of FEEDS) {
     try {
-      const res = await fetch(SITE + p, { headers: { 'User-Agent': 'jameskbb-profile-readme' } });
+      const res = await fetch(SITE + p, { headers: { 'User-Agent': 'jameskrape-profile-readme' } });
       if (!res.ok) continue;
       const body = await res.text();
       // a missing feed can still answer with an HTML page, so require real feed markup
